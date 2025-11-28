@@ -2,7 +2,10 @@ module github.com/OskarLiew/snippetbox
 
 go 1.24.9
 
-require github.com/jackc/pgx v3.6.2+incompatible
+require (
+	github.com/jackc/pgx v3.6.2+incompatible
+	github.com/justinas/alice v1.2.0
+)
 
 require (
 	github.com/cockroachdb/apd v1.1.0 // indirect
