@@ -7,6 +7,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"runtime/trace"
 	"time"
 
 	"github.com/OskarLiew/snippetbox/internal/models"
@@ -67,7 +68,8 @@ func main() {
 		ErrorLog: slog.NewLogLogger(logger.Handler(), slog.LevelError),
 	}
 
-	err = srv.ListenAndServe()
+	// generate with go/src/crypto/tls/generate_cert.go
+	err = srv.ListenAndServeTLS("./tls/cert.pem", "./tls/key.pem")
 	logger.Error(err.Error())
 	os.Exit(1)
 }
