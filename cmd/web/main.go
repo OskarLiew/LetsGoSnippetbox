@@ -62,8 +62,9 @@ func main() {
 	logger.Info("starting servers", "addr", *addr)
 
 	srv := http.Server{
-		Addr:    *addr,
-		Handler: app.routes(),
+		Addr:     *addr,
+		Handler:  app.routes(),
+		ErrorLog: slog.NewLogLogger(logger.Handler(), slog.LevelError),
 	}
 
 	err = srv.ListenAndServe()
