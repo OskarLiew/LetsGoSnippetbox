@@ -14,6 +14,7 @@ type UserModelInterface interface {
 	Insert(name, email, password string) error
 	Authenticate(email, password string) (int, error)
 	Exists(id int) (bool, error)
+	Get(id int) (User, error)
 }
 
 type User struct {
@@ -21,7 +22,7 @@ type User struct {
 	Name           string
 	Email          string
 	HashedPassword []byte
-	Chreated       time.Time
+	Created        time.Time
 }
 
 type UserModel struct {
@@ -81,4 +82,21 @@ func (m *UserModel) Exists(id int) (bool, error) {
 
 	err := m.DB.QueryRow(stmt, id).Scan(&exists)
 	return exists, err
+}
+
+func (m *UserModel) Get(id int) (User, error) {
+	var user User
+	stmt := `SELECT name, email, created FROM users WHERE id = $1;`
+
+	err := m.DB.QueryRow(stmt, id).Scan(&user.Name, &user.Email, &user.Created)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return User{}, ErrNoRecord
+		}
+		return User{}, err
+
+	}
+
+	return user, nil
+
 }
